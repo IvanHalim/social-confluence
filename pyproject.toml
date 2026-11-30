@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "social-confluence"
+version = "0.1.0"
+description = "A traceable batch pipeline for collecting, unifying and serving social-media observations."
+requires-python = ">=3.10"
+dependencies = ["httpx[socks]>=0.27,<1", "pydantic>=2.7,<3", "fastapi>=0.115,<1", "uvicorn>=0.30,<1"]
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.2,<4"]
+parquet = ["pyarrow>=16,<23"]
+learn = ["notebook>=7,<8", "ipykernel>=6,<8", "matplotlib>=3.7,<4"]
+dev = ["pytest>=8,<10", "nbformat>=5.9,<6", "IPython>=8", "pyarrow>=16,<23", "psycopg[binary]>=3.2,<4"]
+
+[project.scripts]
+social-confluence = "social_confluence.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["social_confluence*"]
+
+[tool.setuptools.package-data]
+social_confluence = ["web/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "isolated_wheel_import": true,
+  "cli_demo_idempotent": true,
+  "cli_status": true,
+  "csv_and_parquet_exports": true,
+  "browser_template_packaged": true
+}

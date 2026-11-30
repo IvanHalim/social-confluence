@@ -1,0 +1,15 @@
+{
+  "reddit": {
+    "status": "not_live_tested",
+    "reason": "No approved Reddit OAuth credentials supplied; contract tested with synthetic HTTP responses."
+  },
+  "bluesky": {
+    "status": "passed",
+    "endpoint": "getAuthorFeed",
+    "actor": "bsky.app",
+    "requested_limit": 2,
+    "normalized_posts": 2,
+    "has_next_cursor": true,
+    "raw_live_content_distributed": false
+  }
+}

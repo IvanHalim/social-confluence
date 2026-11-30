@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "checks": [
+    "static: counts, filters, pagination, provenance, quarantine, export and inert source HTML",
+    "api: counts, filters, pagination, provenance, quarantine, export and inert source HTML",
+    "390px mobile layout without page overflow"
+  ],
+  "javascript_errors": [],
+  "external_requests": []
+}

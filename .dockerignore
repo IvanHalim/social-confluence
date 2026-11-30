@@ -1,0 +1,9 @@
+.git
+.venv
+__pycache__
+data
+notebook_output
+exports
+*.zip
+*.ipynb
+.env

@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "consumer": "Existing Influence Observatory load_posts",
+  "posts": 53,
+  "consumer_report": {
+    "unique_posts": 53,
+    "identical_duplicates_removed": 0
+  }
+}

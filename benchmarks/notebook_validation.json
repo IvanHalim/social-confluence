@@ -1,0 +1,26 @@
+[
+  {
+    "mode": "project",
+    "status": "passed",
+    "code_cells": 37,
+    "explanation_cells": 26,
+    "svg_outputs": 1,
+    "schema_validation": "passed",
+    "dashboard_json_roundtrip": "passed",
+    "live_network_calls": 0,
+    "seconds": 2.02,
+    "execution": "Fresh IPython process including top-level await; Jupyter server/kernel transport not tested"
+  },
+  {
+    "mode": "standalone",
+    "status": "passed",
+    "code_cells": 37,
+    "explanation_cells": 26,
+    "svg_outputs": 1,
+    "schema_validation": "passed",
+    "dashboard_json_roundtrip": "passed",
+    "live_network_calls": 0,
+    "seconds": 1.53,
+    "execution": "Fresh IPython process including top-level await; Jupyter server/kernel transport not tested"
+  }
+]
