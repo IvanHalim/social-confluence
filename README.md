@@ -221,7 +221,7 @@ python -m playwright install chromium
 python tools/validate_browser.py
 ```
 
-The notebook validator runs all cells in fresh IPython processes, both in the project and in a standalone folder, including top-level await. It checks notebook schema, output counts and embedded dashboard JSON. It does not test a full Jupyter server/kernel transport. The browser validator checks both static and API-backed views, search, filtering, pagination, provenance, quarantine, download, hostile text handling and mobile layout.
+The notebook validator runs all cells in fresh IPython processes, both in the project and in a standalone folder, including top-level await. The standalone worker blocks imports of `social_confluence` and its submodules, simulating an uninstalled project even when an editable or wheel installation is present; other notebook dependencies remain available. The project worker keeps imports enabled for the package cross-check. It checks notebook schema, output counts and embedded dashboard JSON. It does not test a full Jupyter server/kernel transport. The browser validator checks both static and API-backed views, search, filtering, pagination, provenance, quarantine, download, hostile text handling and mobile layout.
 
 Recorded evidence is in `benchmarks/`. The included GitHub Actions workflow runs tests with PostgreSQL and executes the notebook. It is supplied configuration, not a claim that it has already run in your GitHub account.
 

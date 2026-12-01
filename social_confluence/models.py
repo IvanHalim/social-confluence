@@ -109,6 +109,16 @@ class CanonicalPost(BaseModel):
             raise ValueError("Invalid identifier")
         return value
 
+    @field_validator("text", "links")
+    @classmethod
+    def storage_strings(cls, value):
+        # PostgreSQL text cannot store NUL; reject before any row mutation so
+        # both backends can quarantine the row and continue the page.
+        strings = (value,) if isinstance(value, str) else value
+        if any("\x00" in text for text in strings):
+            raise ValueError("Text and links must not contain NUL characters")
+        return value
+
     @model_validator(mode="after")
     def deleted_content(self):
         if self.is_deleted and (self.text or self.links or self.author_id):

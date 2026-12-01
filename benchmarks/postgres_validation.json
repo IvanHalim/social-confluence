@@ -1,9 +1,9 @@
 {
   "status": "passed",
   "postgres_version": "PostgreSQL 16.2 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 10.2.1 20210130 (Red Hat 10.2.1-11), 64-bit",
-  "tests": 49,
+  "tests": 62,
   "failures": 0,
   "errors": 0,
-  "seconds": 3.156,
+  "seconds": 2.417,
   "coverage": "SQLite + real PostgreSQL stores; connectors use mocked HTTP"
 }

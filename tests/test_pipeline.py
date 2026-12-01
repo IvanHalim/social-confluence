@@ -59,6 +59,37 @@ def test_malformed_envelope_does_not_checkpoint(store):
     assert store.archive.pages()==[]
 
 
+@pytest.mark.parametrize('field', ['selftext', 'title', 'url'])
+@pytest.mark.parametrize('existing', [False, True])
+def test_nul_row_is_quarantined_without_blocking_valid_rows(store,field,existing):
+    original=reddit_item(1)
+    if existing:
+        store.apply(single(original,'2026-01-19T00:00:00Z'),advance=False)
+    bad=deepcopy(original)
+    bad['data'][field]=('https://example.org/bad\x00value' if field=='url'
+                        else bad['data'][field]+'bad\x00value')
+    good=reddit_item(2)
+    page=single(bad)
+    page.payload['data']['children'].append(good)
+
+    report=store.apply(page)
+
+    assert report['quarantined']==1 and report['inserted']==1
+    assert store.checkpoint(page.source)['complete']==1
+    assert store.checkpoint(page.source)['revision']==1
+    observations=store.db.rows('SELECT status FROM observations WHERE page_id=? ORDER BY row_number',(page.page_id,))
+    assert [row['status'] for row in observations]==['quarantined','inserted']
+    assert quality_report(store.db)['passed']
+    posts={row['post_key']:row for row in serving_posts(store.db)}
+    assert 'reddit:t3_demo2' in posts
+    if existing:
+        assert posts['reddit:t3_demo1']['text']==normalize_item('reddit',original,utc_iso('2026-01-19T00:00:00Z')).text
+        assert posts['reddit:t3_demo1']['last_seen']==utc_iso('2026-01-19T00:00:00Z')
+    else:
+        assert 'reddit:t3_demo1' not in posts
+    assert any(p.page_id==page.page_id for p in store.archive.pages())
+
+
 def test_resume_remaining_pages(store):
     pages=[p for p in demo_pages() if p.source.platform=='reddit']
     connector=FixtureConnector(pages)
